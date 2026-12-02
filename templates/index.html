@@ -1,0 +1,2118 @@
+<!doctype html>
+<html lang="uz">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>OTK — Artel Sifat Nazorati</title>
+    <link rel="icon" type="image/png" href="/static/logo.png" />
+    <style>
+      :root {
+        --g9: #052e1a;
+        --g8: #0a5230;
+        --g7: #0f7a43;
+        --g6: #14a05a;
+        --g5: #2fbf75;
+        --g3: #9ae0b9;
+        --g2: #cdeedb;
+        --g1: #e6f6ed;
+        --g0: #f5fbf7;
+        --bg: #f1f5f2;
+        --card: #fff;
+        --ink: #12211a;
+        --mut: #5f7467;
+        --line: #dce7e0;
+        --red: #e5382d;
+        --red-bg: #fdeceb;
+        --warn: #b86e00;
+        --warn-bg: #fff1d9;
+        --blue: #1f5fbf;
+        --blue-bg: #eaf1fc;
+        --sh:
+          0 1px 2px rgba(10, 60, 35, 0.05), 0 8px 22px rgba(10, 60, 35, 0.07);
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        font-family:
+          "Segoe UI",
+          system-ui,
+          -apple-system,
+          Roboto,
+          sans-serif;
+        background: var(--bg);
+        color: var(--ink);
+        font-size: 15px;
+        -webkit-font-smoothing: antialiased;
+      }
+      .in {
+        max-width: 1220px;
+        margin: 0 auto;
+        width: 100%;
+      }
+      .top {
+        position: sticky;
+        top: 0;
+        z-index: 30;
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid var(--line);
+      }
+      .top .in {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 10px 20px;
+        min-height: 68px;
+        flex-wrap: wrap;
+      }
+      .brand-logo {
+        display: inline-flex;
+        align-items: center;
+        background: linear-gradient(135deg, var(--g7), var(--g8));
+        padding: 7px 14px;
+        border-radius: 12px;
+        cursor: pointer;
+        box-shadow: 0 4px 12px rgba(10, 82, 48, 0.22);
+      }
+      .brand-logo img {
+        height: 30px;
+        width: auto;
+        display: block;
+      }
+      .navtabs {
+        display: flex;
+        gap: 6px;
+        margin-left: 8px;
+        flex-wrap: wrap;
+      }
+      .navbtn {
+        border: 1px solid transparent;
+        background: transparent;
+        color: var(--ink);
+        padding: 8px 14px;
+        border-radius: 10px;
+        font-weight: 600;
+        font-size: 13.5px;
+        cursor: pointer;
+        font-family: inherit;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        transition: 0.15s;
+      }
+      .navbtn:hover {
+        background: var(--g0);
+        color: var(--g8);
+      }
+      .navbtn.on {
+        background: var(--g1);
+        color: var(--g8);
+        border-color: var(--g2);
+      }
+      .badge {
+        background: var(--red);
+        color: #fff;
+        font-size: 11px;
+        font-weight: 800;
+        padding: 2px 7px;
+        border-radius: 20px;
+        min-width: 20px;
+        text-align: center;
+      }
+      .userbox {
+        margin-left: auto;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .upill {
+        background: var(--g0);
+        border: 1px solid var(--g2);
+        padding: 6px 12px;
+        border-radius: 30px;
+        font-size: 13px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .rtag {
+        font-size: 11px;
+        font-weight: 800;
+        text-transform: uppercase;
+        padding: 2px 8px;
+        border-radius: 12px;
+        background: var(--g7);
+        color: #fff;
+      }
+      .rtag.moderator {
+        background: var(--blue);
+      }
+      .rtag.promotr {
+        background: var(--warn);
+      }
+      .hero {
+        position: relative;
+        overflow: hidden;
+        color: #fff;
+        padding: 42px 20px 105px;
+        background:
+          radial-gradient(
+            circle at 90% 10%,
+            rgba(255, 255, 255, 0.14) 0,
+            rgba(255, 255, 255, 0) 40%
+          ),
+          radial-gradient(
+            circle at 60% 130%,
+            rgba(47, 191, 117, 0.6) 0,
+            rgba(47, 191, 117, 0) 55%
+          ),
+          linear-gradient(115deg, var(--g9) 0%, var(--g8) 45%, var(--g7) 100%);
+      }
+      .hero:before,
+      .hero:after,
+      .hero .sq {
+        content: "";
+        position: absolute;
+        border-radius: 30px;
+        transform: rotate(20deg);
+        pointer-events: none;
+      }
+      .hero:before {
+        width: 260px;
+        height: 260px;
+        right: 7%;
+        top: -90px;
+        background: rgba(255, 255, 255, 0.07);
+      }
+      .hero:after {
+        width: 150px;
+        height: 150px;
+        right: 21%;
+        bottom: -20px;
+        background: rgba(47, 191, 117, 0.28);
+      }
+      .hero .sq {
+        width: 90px;
+        height: 90px;
+        right: 3%;
+        bottom: 40px;
+        background: rgba(255, 255, 255, 0.09);
+      }
+      .hero .in {
+        position: relative;
+        z-index: 1;
+      }
+      .eyebrow {
+        display: inline-block;
+        font-size: 12px;
+        letter-spacing: 1.4px;
+        text-transform: uppercase;
+        background: rgba(255, 255, 255, 0.14);
+        border: 1px solid rgba(255, 255, 255, 0.25);
+        padding: 6px 14px;
+        border-radius: 30px;
+      }
+      .hero h1 {
+        font-size: 40px;
+        margin: 14px 0 8px;
+        font-weight: 800;
+        letter-spacing: -0.8px;
+        line-height: 1.1;
+      }
+      .hero p {
+        margin: 0;
+        opacity: 0.9;
+        font-size: 16.5px;
+        max-width: 660px;
+      }
+      .tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 18px;
+      }
+      .tags span {
+        font-size: 13px;
+        padding: 6px 14px;
+        border-radius: 30px;
+        background: rgba(255, 255, 255, 0.12);
+        border: 1px solid rgba(255, 255, 255, 0.22);
+      }
+      main {
+        flex: 1;
+        width: 100%;
+        max-width: 1220px;
+        margin: -62px auto 0;
+        padding: 0 20px 48px;
+        position: relative;
+        z-index: 2;
+      }
+      .bar {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        align-items: center;
+        margin-bottom: 16px;
+      }
+      .sp {
+        flex: 1;
+      }
+      .btn {
+        border: 1px solid var(--line);
+        background: #fff;
+        border-radius: 12px;
+        padding: 10px 16px;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+        color: var(--ink);
+        transition: 0.15s;
+        font-family: inherit;
+        box-shadow: 0 1px 2px rgba(10, 60, 35, 0.05);
+      }
+      .btn:hover {
+        background: var(--g0);
+        border-color: #a9d8bd;
+      }
+      .btn.pri {
+        background: linear-gradient(180deg, var(--g6), var(--g7));
+        color: #fff;
+        border-color: var(--g7);
+        box-shadow: 0 6px 16px rgba(15, 122, 67, 0.28);
+      }
+      .btn.pri:hover {
+        background: linear-gradient(180deg, var(--g7), var(--g8));
+      }
+      .btn.dng {
+        color: var(--red);
+        border-color: #f3c5c1;
+        background: #fff;
+      }
+      .btn.dng:hover {
+        background: var(--red-bg);
+      }
+      .btn.warn {
+        background: var(--warn-bg);
+        color: var(--warn);
+        border-color: #f1cf8a;
+      }
+      .btn.sm {
+        padding: 6px 12px;
+        font-size: 13px;
+        border-radius: 9px;
+      }
+      input[type="text"],
+      input[type="search"],
+      input[type="password"],
+      input[type="number"],
+      textarea,
+      select {
+        width: 100%;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 10px 14px;
+        font: inherit;
+        background: #fff;
+        color: var(--ink);
+        transition: 0.15s;
+      }
+      input:focus,
+      textarea:focus,
+      select:focus {
+        outline: none;
+        border-color: var(--g6);
+        box-shadow: 0 0 0 4px rgba(20, 160, 90, 0.16);
+      }
+      textarea {
+        min-height: 92px;
+        resize: vertical;
+      }
+      .search {
+        flex: 1;
+        min-width: 220px;
+      }
+      .chips {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+        margin-bottom: 16px;
+      }
+      .chip {
+        position: relative;
+        background: #fff;
+        border-radius: 20px;
+        padding: 18px 22px;
+        box-shadow: 0 14px 34px rgba(5, 46, 26, 0.15);
+        overflow: hidden;
+      }
+      .chip:before {
+        content: "";
+        position: absolute;
+        right: -26px;
+        top: -26px;
+        width: 90px;
+        height: 90px;
+        border-radius: 24px;
+        transform: rotate(20deg);
+        background: var(--g1);
+      }
+      .chip span {
+        position: relative;
+        display: block;
+        font-size: 12px;
+        color: var(--mut);
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.7px;
+      }
+      .chip b {
+        position: relative;
+        font-size: 36px;
+        font-weight: 800;
+        color: var(--g8);
+        line-height: 1.15;
+      }
+      .chip.w b {
+        color: var(--warn);
+      }
+      .chip.w:before {
+        background: var(--warn-bg);
+      }
+      .prog {
+        height: 10px;
+        background: #d7e6dd;
+        border-radius: 10px;
+        overflow: hidden;
+        margin: 0 0 20px;
+      }
+      .prog i {
+        display: block;
+        height: 100%;
+        background: linear-gradient(90deg, var(--g6), var(--g5));
+        border-radius: 10px;
+        transition: width 0.4s;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
+        gap: 18px;
+      }
+      .pc {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        overflow: hidden;
+        cursor: pointer;
+        box-shadow: var(--sh);
+        transition: 0.2s;
+      }
+      .pc:hover {
+        transform: translateY(-4px);
+        border-color: #8fd0aa;
+        box-shadow: 0 16px 34px rgba(10, 100, 55, 0.18);
+      }
+      .pc .th {
+        height: 165px;
+        background: linear-gradient(135deg, #f0f7f2, #e1eee6);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--mut);
+        font-size: 13px;
+        position: relative;
+      }
+      .pc .th img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        background: #fff;
+      }
+      .vbadge {
+        position: absolute;
+        right: 10px;
+        bottom: 10px;
+        background: rgba(5, 46, 26, 0.85);
+        color: #fff;
+        font-size: 11px;
+        font-weight: 700;
+        padding: 4px 9px;
+        border-radius: 8px;
+      }
+      .pc .tx {
+        padding: 14px 16px 16px;
+        border-top: 3px solid var(--g6);
+      }
+      .pc b {
+        display: block;
+        font-size: 15px;
+        line-height: 1.3;
+        word-break: break-word;
+      }
+      .pc small {
+        color: var(--mut);
+        display: block;
+        margin-top: 4px;
+      }
+      .tag {
+        display: inline-block;
+        margin-top: 10px;
+        font-size: 11.5px;
+        font-weight: 700;
+        padding: 4px 11px;
+        border-radius: 20px;
+        background: var(--warn-bg);
+        color: var(--warn);
+      }
+      .tag.ok {
+        background: var(--g1);
+        color: var(--g8);
+      }
+      .tag.red {
+        background: var(--red-bg);
+        color: var(--red);
+      }
+      .tag.blue {
+        background: var(--blue-bg);
+        color: var(--blue);
+      }
+      .empty {
+        text-align: center;
+        color: var(--mut);
+        padding: 56px 16px;
+        background: #fff;
+        border: 2px dashed #aedac0;
+        border-radius: 20px;
+      }
+      .card {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 22px;
+        padding: 24px;
+        box-shadow: 0 14px 34px rgba(5, 46, 26, 0.11);
+        margin-bottom: 18px;
+      }
+      .fields {
+        display: grid;
+        grid-template-columns: 2fr 1fr 1fr;
+        gap: 16px;
+        margin-bottom: 20px;
+        padding-bottom: 20px;
+        border-bottom: 1px solid var(--line);
+      }
+      .fields label,
+      .lbl {
+        display: block;
+        font-size: 12px;
+        font-weight: 700;
+        color: var(--g7);
+        text-transform: uppercase;
+        letter-spacing: 0.6px;
+        margin-bottom: 7px;
+      }
+      .fields h2 {
+        margin: 0;
+        font-size: 26px;
+        line-height: 1.2;
+      }
+      .meta {
+        font-size: 16px;
+        margin-top: 2px;
+      }
+      .tools {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        align-items: center;
+        margin-bottom: 12px;
+        padding: 12px;
+        background: var(--g0);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+      }
+      .seg {
+        display: inline-flex;
+        border: 1px solid #a9d8bd;
+        border-radius: 12px;
+        overflow: hidden;
+        background: #fff;
+      }
+      .seg button {
+        border: 0;
+        background: #fff;
+        padding: 9px 15px;
+        font-size: 13.5px;
+        font-weight: 600;
+        cursor: pointer;
+        color: var(--ink);
+        font-family: inherit;
+      }
+      .seg button.on {
+        background: var(--g7);
+        color: #fff;
+      }
+      .sw {
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        border: 2px solid #fff;
+        box-shadow: 0 0 0 1px var(--line);
+        cursor: pointer;
+        display: inline-block;
+        vertical-align: middle;
+        margin-right: 4px;
+      }
+      .sw.on {
+        box-shadow: 0 0 0 3px var(--g6);
+      }
+      .hint {
+        font-size: 13px;
+        color: var(--mut);
+        margin: 0 0 12px;
+        padding-left: 12px;
+        border-left: 4px solid var(--g5);
+      }
+      .cvwrap {
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        overflow: hidden;
+        line-height: 0;
+        box-shadow: var(--sh);
+      }
+      canvas {
+        width: 100%;
+        height: auto;
+        display: block;
+        touch-action: none;
+      }
+      .drop {
+        border: 2px dashed #8fd0aa;
+        border-radius: 16px;
+        padding: 40px 14px;
+        text-align: center;
+        color: var(--mut);
+        background: var(--g0);
+      }
+      .videobox {
+        margin-top: 18px;
+        padding: 16px;
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        background: var(--g0);
+      }
+      .videobox video {
+        width: 100%;
+        max-height: 460px;
+        border-radius: 12px;
+        background: #000;
+        display: block;
+        margin-top: 10px;
+      }
+      .cols {
+        display: grid;
+        grid-template-columns: 3fr 2fr;
+        gap: 24px;
+        margin-top: 22px;
+      }
+      .mrow {
+        display: flex;
+        gap: 11px;
+        align-items: flex-start;
+        margin-bottom: 10px;
+        padding: 11px;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        background: var(--g0);
+      }
+      .num {
+        flex: none;
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        background: var(--red);
+        color: #fff;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 14px;
+      }
+      .mrow .c {
+        flex: 1;
+        display: grid;
+        gap: 7px;
+      }
+      .mrow .v {
+        font-size: 14.5px;
+        padding-top: 4px;
+      }
+      .mrow .v small {
+        color: var(--mut);
+        display: block;
+        margin-top: 2px;
+      }
+      .x {
+        border: 0;
+        background: none;
+        color: var(--red);
+        font-size: 22px;
+        cursor: pointer;
+        padding: 0 4px;
+      }
+      .note {
+        white-space: pre-wrap;
+        font-size: 14px;
+        background: var(--g0);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 14px;
+      }
+      .tbl {
+        width: 100%;
+        border-collapse: collapse;
+      }
+      .tbl th,
+      .tbl td {
+        text-align: left;
+        padding: 12px 14px;
+        border-bottom: 1px solid var(--line);
+        font-size: 14px;
+      }
+      .tbl th {
+        font-size: 12px;
+        text-transform: uppercase;
+        color: var(--g7);
+        background: var(--g0);
+      }
+      .dcard {
+        border: 1px solid var(--line);
+        border-left: 5px solid var(--warn);
+        border-radius: 16px;
+        padding: 18px;
+        background: #fff;
+        margin-bottom: 14px;
+        box-shadow: var(--sh);
+      }
+      .dcard.high {
+        border-left-color: var(--red);
+      }
+      .dcard.low {
+        border-left-color: var(--g6);
+      }
+      .dhead {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        flex-wrap: wrap;
+        margin-bottom: 8px;
+      }
+      .dhead b {
+        font-size: 16.5px;
+      }
+      .reclist {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 12px;
+      }
+      .recchip {
+        background: var(--g0);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 7px 12px;
+        font-size: 13px;
+      }
+      .chkgrid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+        gap: 8px;
+        max-height: 180px;
+        overflow: auto;
+        padding: 10px;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        background: var(--g0);
+      }
+      .chkitem {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 13.5px;
+        cursor: pointer;
+        padding: 4px 6px;
+        border-radius: 8px;
+      }
+      .chkitem:hover {
+        background: #fff;
+      }
+      .chkitem input {
+        width: auto;
+        margin: 0;
+      }
+      .mask {
+        position: fixed;
+        inset: 0;
+        background: rgba(5, 40, 22, 0.58);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 60;
+        padding: 16px;
+        overflow: auto;
+      }
+      .dlg {
+        background: #fff;
+        border-radius: 20px;
+        padding: 24px;
+        width: 100%;
+        max-width: 520px;
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+        max-height: 92vh;
+        overflow: auto;
+      }
+      .dlg h3 {
+        margin: 0 0 12px;
+        font-size: 20px;
+      }
+      .fg {
+        margin-bottom: 12px;
+      }
+      .fg label {
+        display: block;
+        font-size: 12px;
+        font-weight: 700;
+        color: var(--g7);
+        text-transform: uppercase;
+        margin-bottom: 5px;
+      }
+      .dlg .row {
+        display: flex;
+        gap: 8px;
+        justify-content: flex-end;
+        margin-top: 16px;
+      }
+      #gate {
+        display: none;
+        position: fixed;
+        inset: 0;
+        z-index: 50;
+        align-items: center;
+        justify-content: center;
+        padding: 16px;
+        background:
+          radial-gradient(
+            circle at 85% 15%,
+            rgba(255, 255, 255, 0.16) 0,
+            rgba(255, 255, 255, 0) 40%
+          ),
+          radial-gradient(
+            circle at 70% 120%,
+            rgba(47, 191, 117, 0.55) 0,
+            rgba(47, 191, 117, 0) 50%
+          ),
+          linear-gradient(115deg, var(--g9) 0%, var(--g8) 45%, var(--g7) 100%);
+      }
+      #gate.on {
+        display: flex;
+      }
+      .gbox {
+        background: #fff;
+        border-radius: 22px;
+        padding: 30px 26px;
+        width: 100%;
+        max-width: 390px;
+        text-align: center;
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+      }
+      .glogo {
+        display: inline-flex;
+        background: linear-gradient(135deg, var(--g7), var(--g8));
+        padding: 12px 24px;
+        border-radius: 16px;
+        margin-bottom: 16px;
+      }
+      .glogo img {
+        height: 38px;
+      }
+      .gbox h2 {
+        margin: 0 0 4px;
+        font-size: 22px;
+      }
+      .gbox p {
+        margin: 0 0 18px;
+        color: var(--mut);
+        font-size: 14px;
+      }
+      .gbox input {
+        margin-bottom: 10px;
+      }
+      .gbox .btn {
+        width: 100%;
+      }
+      .gerr {
+        color: var(--red);
+        font-size: 13.5px;
+        min-height: 20px;
+        margin-top: 10px;
+      }
+      .toast {
+        position: fixed;
+        left: 50%;
+        bottom: 24px;
+        transform: translateX(-50%);
+        background: var(--g9);
+        color: #fff;
+        padding: 12px 20px;
+        border-radius: 12px;
+        font-size: 14px;
+        z-index: 99;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+      }
+      .foot {
+        background: #fff;
+        border-top: 1px solid var(--line);
+        margin-top: auto;
+      }
+      .foot .in {
+        display: grid;
+        grid-template-columns: 1.4fr 1fr;
+        gap: 30px;
+        padding: 32px 20px 24px;
+      }
+      .foot h4 {
+        margin: 0 0 12px;
+        font-size: 12px;
+        letter-spacing: 1.1px;
+        text-transform: uppercase;
+        color: var(--g7);
+      }
+      .flogo {
+        display: inline-flex;
+        background: linear-gradient(135deg, var(--g7), var(--g8));
+        padding: 8px 16px;
+        border-radius: 12px;
+        margin-bottom: 12px;
+      }
+      .flogo img {
+        height: 28px;
+      }
+      .fname {
+        font-weight: 800;
+        font-size: 18px;
+      }
+      .fbrand p {
+        margin: 6px 0 0;
+        color: var(--mut);
+        font-size: 13.5px;
+        max-width: 440px;
+        line-height: 1.5;
+      }
+      .adm {
+        display: flex;
+        gap: 14px;
+        align-items: flex-start;
+      }
+      .av {
+        flex: none;
+        width: 50px;
+        height: 50px;
+        border-radius: 14px;
+        background: linear-gradient(135deg, var(--g6), var(--g8));
+        color: #fff;
+        font-weight: 800;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .adm a {
+        display: block;
+        color: var(--ink);
+        text-decoration: none;
+        font-size: 14px;
+        padding: 2px 0;
+      }
+      .adm a:hover {
+        color: var(--g7);
+      }
+      .copy {
+        border-top: 1px solid var(--line);
+        text-align: center;
+        color: var(--mut);
+        font-size: 12.5px;
+        padding: 14px;
+        background: var(--g0);
+      }
+      @media (max-width: 780px) {
+        .fields,
+        .cols,
+        .foot .in {
+          grid-template-columns: 1fr;
+        }
+        .chips {
+          gap: 8px;
+        }
+        .chip b {
+          font-size: 26px;
+        }
+        .hero h1 {
+          font-size: 28px;
+        }
+        .userbox {
+          margin-left: 0;
+          width: 100%;
+          justify-content: space-between;
+        }
+      }
+      @media print {
+        .top,
+        .hero,
+        .bar,
+        .tools,
+        .hint,
+        .noprint,
+        .prog,
+        .foot,
+        #gate {
+          display: none !important;
+        }
+        body {
+          background: #fff;
+        }
+        main {
+          margin: 0;
+          padding: 0;
+        }
+        .card {
+          border: 0;
+          padding: 0;
+          box-shadow: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="top">
+      <div class="in">
+        <div class="brand-logo" onclick="goTab('parts')" title="Artel OTK">
+          <img src="/static/logo.png" alt="Artel" />
+        </div>
+        <nav class="navtabs" id="navTabs" style="display: none">
+          <button class="navbtn on" data-t="parts" onclick="goTab('parts')">
+            Detallar
+          </button>
+          <button class="navbtn" data-t="defects" onclick="goTab('defects')">
+            Xatoliklar
+            <span class="badge" id="defBadge" style="display: none">0</span>
+          </button>
+          <button
+            class="navbtn"
+            data-t="users"
+            id="navUsers"
+            style="display: none"
+            onclick="goTab('users')"
+          >
+            Foydalanuvchilar
+          </button>
+        </nav>
+        <div class="userbox" id="userBox" style="display: none">
+          <div class="upill">
+            <span id="uName"></span>
+            <span class="rtag" id="uRole"></span>
+          </div>
+          <button class="btn sm" onclick="changePwModal()">Parol</button>
+          <button class="btn sm dng" onclick="logout()">Chiqish</button>
+        </div>
+      </div>
+    </header>
+
+    <section class="hero">
+      <i class="sq"></i>
+      <div class="in">
+        <div class="eyebrow">
+          MChJ &middot; Plastmassa mahsulotlari ishlab chiqarish kompleksi
+        </div>
+        <h1>Artel Electronics Manufacturing</h1>
+        <p>
+          Sifat nazorati (OTK) bo'limi &middot; detallarni tekshirish, video
+          yo'riqnoma va xatoliklarni nazorat qilish tizimi
+        </p>
+        <div class="tags">
+          <span>SAP kodi bo'yicha qidiruv</span>
+          <span>Rasmda tekshiruv nuqtalari</span>
+          <span>50 MB gacha video yuklash</span>
+          <span>Xatoliklarni userlarga yuborish</span>
+        </div>
+      </div>
+    </section>
+
+    <main id="app"></main>
+
+    <div id="gate">
+      <div class="gbox">
+        <div class="glogo"><img src="/static/logo.png" alt="Artel" /></div>
+        <h2>OTK sifat nazorati</h2>
+        <p>
+          Artel Electronics Manufacturing<br />Tizimga kirish uchun login va
+          parolni kiriting
+        </p>
+        <input
+          type="text"
+          id="guser"
+          placeholder="Login"
+          autocomplete="username"
+        />
+        <input
+          type="password"
+          id="gpw"
+          placeholder="Parol"
+          autocomplete="current-password"
+        />
+        <button class="btn pri" id="gok">Kirish</button>
+        <div class="gerr" id="gerr"></div>
+      </div>
+    </div>
+
+    <footer class="foot">
+      <div class="in">
+        <div class="fbrand">
+          <div class="flogo"><img src="/static/logo.png" alt="Artel" /></div>
+          <div class="fname">Artel Electronics Manufacturing</div>
+          <p>
+            MChJ plastmassa mahsulotlari ishlab chiqarish kompleksi. Sifat
+            nazorati (OTK) bo'limi: detallarni tekshirish qo'llanmasi va
+            xatoliklar monitoringi.
+          </p>
+        </div>
+        <div>
+          <h4>Sayt administratori</h4>
+          <div class="adm">
+            <div class="av">MM</div>
+            <div>
+              <b>Muhammadov Mirjahon</b>
+              <a href="tel:+998919252554">+998 91 925 25 54</a>
+              <a href="mailto:mirjahonm597@gmail.com">mirjahonm597@gmail.com</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="copy">
+        &copy; 2026 Artel Electronics Manufacturing &middot; OTK bo'limi
+      </div>
+    </footer>
+
+    <script>
+      "use strict";
+      const app = document.getElementById("app");
+      let me = null,
+        parts = [],
+        users = [],
+        defects = [];
+      let tab = "parts",
+        defectScope = "inbox";
+      let draft = null,
+        orig = null,
+        editing = false,
+        isNew = false;
+      let mode = "mark",
+        color = "#e5382d",
+        q = "",
+        flt = "all",
+        imgObj = null,
+        cv = null;
+
+      const esc = (s) =>
+        String(s == null ? "" : s).replace(
+          /[&<>"']/g,
+          (c) =>
+            ({
+              "&": "&amp;",
+              "<": "&lt;",
+              ">": "&gt;",
+              '"': "&quot;",
+              "'": "&#39;",
+            })[c],
+        );
+      const clone = (o) => JSON.parse(JSON.stringify(o));
+      const canEdit = () =>
+        me && (me.role === "admin" || me.role === "moderator");
+      const isAdmin = () => me && me.role === "admin";
+
+      function toast(msg) {
+        const d = document.createElement("div");
+        d.className = "toast";
+        d.textContent = msg;
+        document.body.appendChild(d);
+        setTimeout(() => d.remove(), 2600);
+      }
+
+      async function api(url, opts = {}) {
+        const res = await fetch(url, {
+          headers:
+            opts.body instanceof FormData
+              ? {}
+              : { "Content-Type": "application/json" },
+          ...opts,
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(data.error || "Server xatoligi");
+        return data;
+      }
+
+      /* ---------- AUTH ---------- */
+      async function init() {
+        try {
+          const r = await api("/api/me");
+          if (r.user) {
+            me = r.user;
+            onAuthed();
+          } else {
+            showGate();
+          }
+        } catch (e) {
+          showGate();
+        }
+      }
+
+      function showGate() {
+        me = null;
+        document.getElementById("navTabs").style.display = "none";
+        document.getElementById("userBox").style.display = "none";
+        document.getElementById("gate").classList.add("on");
+        app.innerHTML = "";
+        document.getElementById("guser").focus();
+      }
+
+      async function onAuthed() {
+        document.getElementById("gate").classList.remove("on");
+        document.getElementById("navTabs").style.display = "flex";
+        document.getElementById("userBox").style.display = "flex";
+        document.getElementById("uName").textContent = me.full_name;
+        const rEl = document.getElementById("uRole");
+        rEl.textContent = me.role;
+        rEl.className = "rtag " + me.role;
+        document.getElementById("navUsers").style.display = isAdmin()
+          ? ""
+          : "none";
+        updateBadge(me.unread_defects || 0);
+        await loadData();
+        goTab("parts");
+      }
+
+      function updateBadge(n) {
+        const b = document.getElementById("defBadge");
+        b.textContent = n;
+        b.style.display = n > 0 ? "inline-block" : "none";
+      }
+
+      async function loadData() {
+        [parts, users] = await Promise.all([
+          api("/api/parts"),
+          api("/api/users"),
+        ]);
+      }
+
+      async function doLogin() {
+        const username = document.getElementById("guser").value.trim();
+        const password = document.getElementById("gpw").value;
+        document.getElementById("gerr").textContent = "";
+        try {
+          const r = await api("/api/login", {
+            method: "POST",
+            body: JSON.stringify({ username, password }),
+          });
+          const m = await api("/api/me");
+          me = m.user || r.user;
+          document.getElementById("gpw").value = "";
+          onAuthed();
+        } catch (e) {
+          document.getElementById("gerr").textContent = e.message;
+        }
+      }
+
+      document.getElementById("gok").onclick = doLogin;
+      document.getElementById("gpw").onkeydown = (e) => {
+        if (e.key === "Enter") doLogin();
+      };
+      document.getElementById("guser").onkeydown = (e) => {
+        if (e.key === "Enter") document.getElementById("gpw").focus();
+      };
+
+      async function logout() {
+        await api("/api/logout", { method: "POST" });
+        showGate();
+      }
+
+      function goTab(t) {
+        tab = t;
+        document
+          .querySelectorAll(".navbtn")
+          .forEach((b) => b.classList.toggle("on", b.dataset.t === t));
+        if (t === "parts") renderPartsList();
+        else if (t === "defects") renderDefectsView();
+        else if (t === "users") renderUsersView();
+      }
+
+      /* ---------- DETALLAR RO'YXATI ---------- */
+      const isReady = (p) => p.image_path && p.marks && p.marks.length > 0;
+
+      function renderPartsList() {
+        const ready = parts.filter(isReady).length;
+        app.innerHTML = `
+  <div class="chips">
+    <div class="chip"><span>Jami detallar</span><b>${parts.length}</b></div>
+    <div class="chip"><span>Tayyor</span><b>${ready}</b></div>
+    <div class="chip w"><span>To'ldirilmagan</span><b>${parts.length - ready}</b></div>
+  </div>
+  <div class="prog"><i style="width:${parts.length ? Math.round((ready / parts.length) * 100) : 0}%"></i></div>
+  <div class="bar">
+    <input class="search" type="search" id="q" placeholder="Detal nomi yoki SAP kodi bo'yicha qidirish..." value="${esc(q)}">
+    <select id="flt" style="width:auto">
+      <option value="all">Hammasi</option>
+      <option value="todo">To'ldirilmaganlar</option>
+      <option value="ready">Tayyorlar</option>
+    </select>
+    ${canEdit() ? `<button class="btn warn" onclick="openDefectModal()">! Xatolik yuborish</button><button class="btn pri" id="addPart">+ Yangi detal</button>` : ""}
+  </div>
+  <div id="grid"></div>`;
+
+        document.getElementById("flt").value = flt;
+        document.getElementById("q").oninput = (e) => {
+          q = e.target.value;
+          drawGrid();
+        };
+        document.getElementById("flt").onchange = (e) => {
+          flt = e.target.value;
+          drawGrid();
+        };
+        const addBtn = document.getElementById("addPart");
+        if (addBtn) addBtn.onclick = newPart;
+        drawGrid();
+      }
+
+      function drawGrid() {
+        const g = document.getElementById("grid");
+        const s = q.trim().toLowerCase();
+        const list = parts.filter((p) => {
+          if (
+            s &&
+            !(p.name || "").toLowerCase().includes(s) &&
+            !(p.sap || "").toLowerCase().includes(s)
+          )
+            return false;
+          if (flt === "ready" && !isReady(p)) return false;
+          if (flt === "todo" && isReady(p)) return false;
+          return true;
+        });
+        if (!list.length) {
+          g.className = "";
+          g.innerHTML = `<div class="empty">${parts.length ? "Hech narsa topilmadi." : "Hali detal qo'shilmagan."}</div>`;
+          return;
+        }
+        g.className = "grid";
+        g.innerHTML = list
+          .map(
+            (p) => `
+    <div class="pc" data-id="${esc(p.id)}">
+      <div class="th">
+        ${p.image_path ? `<img src="${esc(p.image_path)}" alt="">` : "Rasm yo'q"}
+        ${p.video_path ? '<span class="vbadge">VIDEO</span>' : ""}
+      </div>
+      <div class="tx">
+        <b>${esc(p.name)}</b>
+        <small>SAP: ${esc(p.sap)}</small>
+        <span class="tag ${isReady(p) ? "ok" : ""}">${isReady(p) ? "Tayyor - " + p.marks.length + " nuqta" : "To'ldirilmagan"}</span>
+      </div>
+    </div>`,
+          )
+          .join("");
+        g.querySelectorAll(".pc").forEach(
+          (el) => (el.onclick = () => openPart(el.dataset.id)),
+        );
+      }
+
+      /* ---------- DETAL SAHIFASI ---------- */
+      function newPart() {
+        draft = {
+          id: "",
+          name: "",
+          sap: "",
+          material: "",
+          note: "",
+          image_path: "",
+          video_path: "",
+          marks: [],
+          strokes: [],
+        };
+        orig = null;
+        isNew = true;
+        editing = true;
+        mode = "mark";
+        renderDetail();
+      }
+
+      function openPart(id) {
+        const p = parts.find((x) => x.id === id);
+        if (!p) return;
+        orig = p;
+        draft = clone(p);
+        isNew = false;
+        editing = false;
+        mode = "mark";
+        renderDetail();
+      }
+
+      function renderDetail() {
+        const d = draft;
+        app.innerHTML = `
+  <div class="bar">
+    <button class="btn" onclick="renderPartsList()">&larr; Ro'yxat</button>
+    <span class="sp"></span>
+    ${
+      editing
+        ? `
+      ${!isNew && isAdmin() ? '<button class="btn dng" id="del">O\'chirish</button>' : ""}
+      <button class="btn" id="cancel">Bekor qilish</button>
+      <button class="btn pri" id="save">Saqlash</button>
+    `
+        : `
+      ${canEdit() ? `<button class="btn warn" onclick="openDefectModal('${esc(d.id)}')">! Xatolik belgilash</button>` : ""}
+      <button class="btn" onclick="window.print()">Chop etish</button>
+      ${canEdit() ? '<button class="btn pri" id="edit">Tahrirlash</button>' : ""}
+    `
+    }
+  </div>
+  <div class="card">
+    <div class="fields">
+      ${
+        editing
+          ? `
+        <div><label>Detal nomi *</label><input type="text" id="fn" value="${esc(d.name)}" placeholder="Masalan: Panel qopqog'i"></div>
+        <div><label>SAP kodi *</label><input type="text" id="fs" value="${esc(d.sap)}" placeholder="Masalan: 1000234567"></div>
+        <div><label>Material / rang</label><input type="text" id="fm" value="${esc(d.material)}" placeholder="PP, kulrang"></div>
+      `
+          : `
+        <div><h2>${esc(d.name)}</h2></div>
+        <div><div class="lbl">SAP kodi</div><div class="meta"><b>${esc(d.sap)}</b></div></div>
+        <div><div class="lbl">Material / rang</div><div class="meta">${esc(d.material) || "-"}</div></div>
+      `
+      }
+    </div>
+
+    <div id="imgsec"></div>
+
+    <div class="videobox">
+      <div class="bar" style="margin:0">
+        <div class="lbl" style="margin:0">Video yo'riqnoma (50 MB gacha)</div>
+        <span class="sp"></span>
+        ${
+          editing
+            ? `
+          <button class="btn sm pri" id="pickVid">${d.video_path ? "Videoni almashtirish" : "+ Video yuklash"}</button>
+          ${d.video_path ? '<button class="btn sm dng" id="rmVid">Videoni o\'chirish</button>' : ""}
+        `
+            : ""
+        }
+      </div>
+      ${
+        d.video_path
+          ? `<video controls src="${esc(d.video_path)}"></video>`
+          : `<p style="color:var(--mut);font-size:13.5px;margin:8px 0 0">Video yuklanmagan.</p>`
+      }
+    </div>
+
+    <div class="cols">
+      <div><div class="lbl">Rasmda belgilangan tekshiruv nuqtalari</div><div id="marks"></div></div>
+      <div>
+        <div class="lbl">Umumiy tekshiruv talablari</div>
+        ${
+          editing
+            ? `<textarea id="fnote" placeholder="Rang bir xilligi, deformatsiya, zausenets...">${esc(d.note)}</textarea>`
+            : `<div class="note">${esc(d.note) || "-"}</div>`
+        }
+      </div>
+    </div>
+  </div>`;
+
+        if (editing) {
+          document.getElementById("fn").oninput = (e) =>
+            (d.name = e.target.value);
+          document.getElementById("fs").oninput = (e) =>
+            (d.sap = e.target.value);
+          document.getElementById("fm").oninput = (e) =>
+            (d.material = e.target.value);
+          document.getElementById("fnote").oninput = (e) =>
+            (d.note = e.target.value);
+          document.getElementById("save").onclick = savePart;
+          document.getElementById("cancel").onclick = () => {
+            if (isNew) renderPartsList();
+            else {
+              draft = clone(orig);
+              editing = false;
+              renderDetail();
+            }
+          };
+          const del = document.getElementById("del");
+          if (del) del.onclick = deletePart;
+
+          document.getElementById("pickVid").onclick = () =>
+            uploadMedia("video", (url) => {
+              d.video_path = url;
+              renderDetail();
+            });
+          const rmVid = document.getElementById("rmVid");
+          if (rmVid)
+            rmVid.onclick = () => {
+              d.video_path = "";
+              renderDetail();
+            };
+        } else {
+          const ed = document.getElementById("edit");
+          if (ed)
+            ed.onclick = () => {
+              editing = true;
+              renderDetail();
+            };
+        }
+        renderImgSec();
+        renderMarks();
+      }
+
+      function uploadMedia(kind, cb) {
+        const f = document.createElement("input");
+        f.type = "file";
+        f.accept = kind === "image" ? "image/*" : "video/*";
+        f.onchange = async () => {
+          const file = f.files[0];
+          if (!file) return;
+          if (kind === "video" && file.size > 50 * 1024 * 1024) {
+            toast("Video hajmi 50 MB dan oshmasligi kerak!");
+            return;
+          }
+          const fd = new FormData();
+          fd.append("file", file);
+          toast("Yuklanmoqda...");
+          try {
+            const r = await api("/api/upload/" + kind, {
+              method: "POST",
+              body: fd,
+            });
+            toast("Yuklandi");
+            cb(r.url);
+          } catch (e) {
+            toast(e.message);
+          }
+        };
+        f.click();
+      }
+
+      function renderImgSec() {
+        const s = document.getElementById("imgsec");
+        const d = draft;
+        if (!d.image_path) {
+          s.innerHTML = editing
+            ? `<div class="drop"><p>Detal rasmi yuklanmagan</p><button class="btn pri" id="pickImg">Rasm yuklash / kameradan olish</button></div>`
+            : `<div class="drop">Rasm yuklanmagan</div>`;
+        } else {
+          s.innerHTML = `
+    ${
+      editing
+        ? `<div class="tools">
+      <div class="seg">
+        <button data-m="mark" class="${mode === "mark" ? "on" : ""}">Nuqta qo'yish</button>
+        <button data-m="pen" class="${mode === "pen" ? "on" : ""}">Chizish</button>
+      </div>
+      <span>${["#e5382d", "#1f5fbf", "#1d9a5b", "#111111"].map((c) => `<span class="sw ${c === color ? "on" : ""}" data-c="${c}" style="background:${c}"></span>`).join("")}</span>
+      <button class="btn sm" id="undo">Orqaga</button>
+      <button class="btn sm" id="clr">Chizmalarni tozalash</button>
+      <button class="btn sm" id="pickImg">Rasmni almashtirish</button>
+    </div>
+    <p class="hint">${mode === "mark" ? "Rasmda tekshiriladigan joyni bosing: raqamli nuqta tushadi. Uni surish mumkin." : "Sichqoncha yoki barmoq bilan rasmga chizing."}</p>`
+        : ""
+    }
+    <div class="cvwrap"><canvas id="cv"></canvas></div>`;
+
+          imgObj = new Image();
+          imgObj.onload = () => {
+            cv = document.getElementById("cv");
+            if (!cv) return;
+            cv.width = 1200;
+            cv.height = Math.round((1200 * imgObj.height) / imgObj.width);
+            drawCanvas();
+            if (editing) bindCanvas();
+          };
+          imgObj.src = d.image_path;
+
+          if (editing) {
+            s.querySelectorAll(".seg button").forEach(
+              (b) =>
+                (b.onclick = () => {
+                  mode = b.dataset.m;
+                  renderImgSec();
+                }),
+            );
+            s.querySelectorAll(".sw").forEach(
+              (b) =>
+                (b.onclick = () => {
+                  color = b.dataset.c;
+                  s.querySelectorAll(".sw").forEach((x) =>
+                    x.classList.toggle("on", x === b),
+                  );
+                }),
+            );
+            document.getElementById("undo").onclick = () => {
+              if (mode === "pen") d.strokes.pop();
+              else d.marks.pop();
+              drawCanvas();
+              renderMarks();
+            };
+            document.getElementById("clr").onclick = () => {
+              if (
+                d.strokes.length &&
+                confirm("Barcha chizmalar o'chirilsinmi?")
+              ) {
+                d.strokes = [];
+                drawCanvas();
+              }
+            };
+          }
+        }
+        const pick = document.getElementById("pickImg");
+        if (pick)
+          pick.onclick = () =>
+            uploadMedia("image", (url) => {
+              d.image_path = url;
+              renderImgSec();
+            });
+      }
+
+      function drawCanvas() {
+        if (!cv || !imgObj) return;
+        const ctx = cv.getContext("2d"),
+          W = cv.width,
+          H = cv.height;
+        ctx.clearRect(0, 0, W, H);
+        ctx.drawImage(imgObj, 0, 0, W, H);
+        ctx.lineCap = "round";
+        ctx.lineJoin = "round";
+        ctx.lineWidth = 5;
+        draft.strokes.forEach((s) => {
+          ctx.strokeStyle = s.color;
+          ctx.beginPath();
+          s.pts.forEach((p, i) =>
+            i ? ctx.lineTo(p[0] * W, p[1] * H) : ctx.moveTo(p[0] * W, p[1] * H),
+          );
+          ctx.stroke();
+        });
+        draft.marks.forEach((m, i) => {
+          const x = m.x * W,
+            y = m.y * H;
+          ctx.beginPath();
+          ctx.arc(x, y, 22, 0, Math.PI * 2);
+          ctx.fillStyle = "#e5382d";
+          ctx.fill();
+          ctx.lineWidth = 3;
+          ctx.strokeStyle = "#fff";
+          ctx.stroke();
+          ctx.fillStyle = "#fff";
+          ctx.font = "bold 24px sans-serif";
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.fillText(String(i + 1), x, y + 1);
+        });
+      }
+
+      function bindCanvas() {
+        let drag = null,
+          cur = null;
+        const pt = (e) => {
+          const r = cv.getBoundingClientRect();
+          return {
+            x: Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)),
+            y: Math.min(1, Math.max(0, (e.clientY - r.top) / r.height)),
+          };
+        };
+        cv.onpointerdown = (e) => {
+          e.preventDefault();
+          cv.setPointerCapture(e.pointerId);
+          const p = pt(e);
+          if (mode === "mark") {
+            const hit = draft.marks.find(
+              (m) =>
+                Math.hypot((m.x - p.x) * cv.width, (m.y - p.y) * cv.height) <
+                30,
+            );
+            if (hit) drag = hit;
+            else {
+              draft.marks.push({ x: p.x, y: p.y, text: "", tool: "" });
+              renderMarks(true);
+            }
+          } else {
+            cur = {
+              color,
+              pts: [
+                [p.x, p.y],
+                [p.x, p.y],
+              ],
+            };
+            draft.strokes.push(cur);
+          }
+          drawCanvas();
+        };
+        cv.onpointermove = (e) => {
+          if (!drag && !cur) return;
+          const p = pt(e);
+          if (drag) {
+            drag.x = p.x;
+            drag.y = p.y;
+          } else cur.pts.push([p.x, p.y]);
+          drawCanvas();
+        };
+        cv.onpointerup = cv.onpointercancel = () => {
+          drag = null;
+          cur = null;
+        };
+      }
+
+      function renderMarks(focusLast) {
+        const box = document.getElementById("marks");
+        if (!box) return;
+        const d = draft;
+        if (!d.marks.length) {
+          box.innerHTML = `<div class="note">${editing ? "Hali nuqta yo'q. Rasmda kerakli joyni bosing." : "Nuqtalar belgilanmagan."}</div>`;
+          return;
+        }
+        if (editing) {
+          box.innerHTML = d.marks
+            .map(
+              (m, i) => `
+      <div class="mrow">
+        <div class="num">${i + 1}</div>
+        <div class="c">
+          <input type="text" data-i="${i}" data-k="text" value="${esc(m.text)}" placeholder="Nimani tekshirish kerak?">
+          <input type="text" data-i="${i}" data-k="tool" value="${esc(m.tool)}" placeholder="Asbob: shtangensirkul, vizual...">
+        </div>
+        <button class="x" data-del="${i}">&times;</button>
+      </div>`,
+            )
+            .join("");
+          box.querySelectorAll("input").forEach(
+            (inp) =>
+              (inp.oninput = () => {
+                d.marks[+inp.dataset.i][inp.dataset.k] = inp.value;
+              }),
+          );
+          box.querySelectorAll(".x").forEach(
+            (b) =>
+              (b.onclick = () => {
+                d.marks.splice(+b.dataset.del, 1);
+                drawCanvas();
+                renderMarks();
+              }),
+          );
+          if (focusLast) {
+            const ins = box.querySelectorAll("input[data-k=text]");
+            if (ins.length) ins[ins.length - 1].focus();
+          }
+        } else {
+          box.innerHTML = d.marks
+            .map(
+              (m, i) => `
+      <div class="mrow">
+        <div class="num">${i + 1}</div>
+        <div class="v">${esc(m.text) || "-"}${m.tool ? `<small>Asbob: ${esc(m.tool)}</small>` : ""}</div>
+      </div>`,
+            )
+            .join("");
+        }
+      }
+
+      async function savePart() {
+        try {
+          const saved = await api("/api/parts", {
+            method: "POST",
+            body: JSON.stringify(draft),
+          });
+          const idx = parts.findIndex((x) => x.id === saved.id);
+          if (idx >= 0) parts[idx] = saved;
+          else parts.push(saved);
+          orig = saved;
+          draft = clone(saved);
+          isNew = false;
+          editing = false;
+          toast("Detal saqlandi");
+          renderDetail();
+        } catch (e) {
+          toast(e.message);
+        }
+      }
+
+      async function deletePart() {
+        if (!confirm("Bu detal butunlay o'chirilsinmi?")) return;
+        try {
+          await api("/api/parts/" + draft.id, { method: "DELETE" });
+          parts = parts.filter((x) => x.id !== draft.id);
+          toast("O'chirildi");
+          renderPartsList();
+        } catch (e) {
+          toast(e.message);
+        }
+      }
+
+      /* ---------- XATOLIKLAR (DEFECTS) ---------- */
+      const sevMap = {
+        low: ["Past", "ok"],
+        medium: ["O'rta", ""],
+        high: ["Yuqori", "red"],
+      };
+      const stMap = {
+        new: ["Yangi", "red"],
+        in_progress: ["Jarayonda", "blue"],
+        resolved: ["Bartaraf etildi", "ok"],
+      };
+
+      async function renderDefectsView() {
+        try {
+          defects = await api("/api/defects?scope=" + defectScope);
+          const m = await api("/api/me");
+          if (m.user) updateBadge(m.user.unread_defects || 0);
+        } catch (e) {
+          toast(e.message);
+          return;
+        }
+
+        app.innerHTML = `
+  <div class="card">
+    <div class="bar">
+      <div class="seg">
+        <button class="${defectScope === "inbox" ? "on" : ""}" onclick="setDefScope('inbox')">Menga kelganlar</button>
+        ${canEdit() ? `<button class="${defectScope === "sent" ? "on" : ""}" onclick="setDefScope('sent')">Men yuborganlar</button>` : ""}
+        ${canEdit() ? `<button class="${defectScope === "all" ? "on" : ""}" onclick="setDefScope('all')">Barchasi</button>` : ""}
+      </div>
+      <span class="sp"></span>
+      ${canEdit() ? `<button class="btn pri" onclick="openDefectModal()">+ Xatolik yuborish</button>` : ""}
+    </div>
+    ${
+      !defects.length
+        ? "<div class=\"empty\">Bu bo'limda xatoliklar yo'q.</div>"
+        : defects
+            .map((d) => {
+              const sv = sevMap[d.severity] || sevMap.medium;
+              const isMine = d.recipients.some((r) => r.user_id === me.id);
+              const myRec = d.recipients.find((r) => r.user_id === me.id);
+              return `
+      <div class="dcard ${d.severity}">
+        <div class="dhead">
+          <b>${esc(d.title)}</b>
+          <span class="tag ${sv[1]}">${sv[0]}</span>
+          <span class="tag blue">${esc(d.part_name)} (SAP: ${esc(d.part_sap)})</span>
+          ${d.mark_number ? `<span class="tag red">Nuqta #${d.mark_number}</span>` : ""}
+          <span class="sp"></span>
+          <small style="color:var(--mut)">${esc(d.created_at)} &middot; Yuboruvchi: ${esc(d.sender_name)}</small>
+          ${isAdmin() ? `<button class="btn sm dng" onclick="deleteDefect(${d.id})">O'chirish</button>` : ""}
+        </div>
+        ${d.description ? `<p style="margin:6px 0 10px;white-space:pre-wrap">${esc(d.description)}</p>` : ""}
+        <div style="display:flex;gap:12px;flex-wrap:wrap">
+          ${d.image_path ? `<img src="${esc(d.image_path)}" style="max-height:180px;border-radius:10px;border:1px solid var(--line)">` : ""}
+          ${d.video_path ? `<video controls src="${esc(d.video_path)}" style="max-height:180px;border-radius:10px;background:#000"></video>` : ""}
+        </div>
+        <div class="reclist">
+          ${d.recipients
+            .map((r) => {
+              const st = stMap[r.status] || stMap.new;
+              return `<div class="recchip">
+              <b>${esc(r.full_name)}</b> (${esc(r.role)}) &mdash;
+              <span class="tag ${st[1]}" style="margin:0">${st[0]}</span>
+              ${r.comment ? `<div style="color:var(--mut);font-size:12.5px;margin-top:4px">Izoh: ${esc(r.comment)}</div>` : ""}
+            </div>`;
+            })
+            .join("")}
+        </div>
+        ${
+          isMine
+            ? `
+          <div class="bar" style="margin:14px 0 0;padding-top:12px;border-top:1px solid var(--line)">
+            <select id="st_${d.id}" style="width:auto">
+              <option value="new" ${myRec.status === "new" ? "selected" : ""}>Yangi</option>
+              <option value="in_progress" ${myRec.status === "in_progress" ? "selected" : ""}>Jarayonda</option>
+              <option value="resolved" ${myRec.status === "resolved" ? "selected" : ""}>Bartaraf etildi</option>
+            </select>
+            <input type="text" id="cm_${d.id}" value="${esc(myRec.comment)}" placeholder="Izoh yozing..." style="flex:1">
+            <button class="btn sm pri" onclick="updateDefectStatus(${d.id})">Holatni saqlash</button>
+          </div>`
+            : ""
+        }
+      </div>`;
+            })
+            .join("")
+    }
+  </div>`;
+      }
+
+      function setDefScope(sc) {
+        defectScope = sc;
+        renderDefectsView();
+      }
+
+      async function updateDefectStatus(did) {
+        const status = document.getElementById("st_" + did).value;
+        const comment = document.getElementById("cm_" + did).value;
+        try {
+          await api(`/api/defects/${did}/status`, {
+            method: "PUT",
+            body: JSON.stringify({ status, comment }),
+          });
+          toast("Holat yangilandi");
+          renderDefectsView();
+        } catch (e) {
+          toast(e.message);
+        }
+      }
+
+      async function deleteDefect(did) {
+        if (!confirm("Xatolik o'chirilsinmi?")) return;
+        await api("/api/defects/" + did, { method: "DELETE" });
+        toast("O'chirildi");
+        renderDefectsView();
+      }
+
+      function openDefectModal(prePartId = "") {
+        if (!parts.length) {
+          toast("Avval kamida bitta detal qo'shing");
+          return;
+        }
+        let defImg = "",
+          defVid = "";
+        const m = document.createElement("div");
+        m.className = "mask";
+        m.innerHTML = `<div class="dlg">
+    <h3>Xatolikni belgilash va yuborish</h3>
+    <div class="fg">
+      <label>Detal *</label>
+      <select id="d_part">${parts.map((p) => `<option value="${esc(p.id)}" ${p.id === prePartId ? "selected" : ""}>${esc(p.name)} (SAP: ${esc(p.sap)})</option>`).join("")}</select>
+    </div>
+    <div class="fg"><label>Xatolik sarlavhasi *</label><input type="text" id="d_title" placeholder="Masalan: 3-nuqtada yoriq aniqlandi"></div>
+    <div class="fg"><label>Batafsil tavsif</label><textarea id="d_desc" placeholder="Xatolik haqida qo'shimcha ma'lumot..."></textarea></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+      <div class="fg">
+        <label>Muhimlik darajasi</label>
+        <select id="d_sev">
+          <option value="low">Past</option>
+          <option value="medium" selected>O'rta</option>
+          <option value="high">Yuqori (Kritik)</option>
+        </select>
+      </div>
+      <div class="fg"><label>Nuqta raqami (ixtiyoriy)</label><input type="number" id="d_mark" min="1" placeholder="Masalan: 2"></div>
+    </div>
+    <div class="fg">
+      <label>Dalil (rasm / video 50 MB gacha)</label>
+      <div class="bar" style="margin:0">
+        <button class="btn sm" id="d_img_btn">+ Rasm yuklash</button>
+        <button class="btn sm" id="d_vid_btn">+ Video yuklash</button>
+        <span id="d_media_info" style="font-size:12.5px;color:var(--g7)"></span>
+      </div>
+    </div>
+    <div class="fg">
+      <label>Qaysi foydalanuvchilarga yuborilsin? *</label>
+      <div class="chkgrid">
+        ${users.map((u) => `<label class="chkitem"><input type="checkbox" class="d_rec" value="${u.id}"><span>${esc(u.full_name)} <small style="color:var(--mut)">(${esc(u.role)})</small></span></label>`).join("")}
+      </div>
+    </div>
+    <div class="row">
+      <button class="btn" id="d_cancel">Bekor qilish</button>
+      <button class="btn pri" id="d_send">Yuborish</button>
+    </div>
+  </div>`;
+        document.body.appendChild(m);
+        const info = m.querySelector("#d_media_info");
+        const updInfo = () => {
+          info.textContent = [
+            defImg ? "Rasm tayyor" : "",
+            defVid ? "Video tayyor" : "",
+          ]
+            .filter(Boolean)
+            .join(" | ");
+        };
+        m.querySelector("#d_img_btn").onclick = () =>
+          uploadMedia("image", (u) => {
+            defImg = u;
+            updInfo();
+          });
+        m.querySelector("#d_vid_btn").onclick = () =>
+          uploadMedia("video", (u) => {
+            defVid = u;
+            updInfo();
+          });
+        m.querySelector("#d_cancel").onclick = () => m.remove();
+        m.querySelector("#d_send").onclick = async () => {
+          const recipient_ids = [...m.querySelectorAll(".d_rec:checked")].map(
+            (x) => +x.value,
+          );
+          const markVal = m.querySelector("#d_mark").value;
+          try {
+            await api("/api/defects", {
+              method: "POST",
+              body: JSON.stringify({
+                part_id: m.querySelector("#d_part").value,
+                title: m.querySelector("#d_title").value,
+                description: m.querySelector("#d_desc").value,
+                severity: m.querySelector("#d_sev").value,
+                mark_number: markVal ? +markVal : null,
+                image_path: defImg,
+                video_path: defVid,
+                recipient_ids,
+              }),
+            });
+            m.remove();
+            toast("Xatolik tanlangan foydalanuvchilarga yuborildi");
+            if (tab === "defects") renderDefectsView();
+          } catch (e) {
+            toast(e.message);
+          }
+        };
+      }
+
+      /* ---------- FOYDALANUVCHILAR (ADMIN) ---------- */
+      async function renderUsersView() {
+        users = await api("/api/users");
+        app.innerHTML = `
+  <div class="card">
+    <div class="bar">
+      <h2 style="margin:0;font-size:22px">Foydalanuvchilar boshqaruvi</h2>
+      <span class="sp"></span>
+      <button class="btn pri" onclick="openUserModal()">+ Yangi foydalanuvchi</button>
+    </div>
+    <div style="overflow:auto">
+      <table class="tbl">
+        <thead><tr><th>ID</th><th>Ism-familiya</th><th>Login</th><th>Rol</th><th>Qo'shilgan sana</th><th>Amallar</th></tr></thead>
+        <tbody>
+          ${users
+            .map(
+              (u) => `<tr>
+            <td>${u.id}</td>
+            <td><b>${esc(u.full_name)}</b></td>
+            <td>${esc(u.username)}</td>
+            <td><span class="rtag ${u.role}">${esc(u.role)}</span></td>
+            <td>${esc(u.created_at)}</td>
+            <td>
+              <button class="btn sm" onclick="openUserModal(${u.id})">Tahrirlash</button>
+              ${u.id !== me.id ? `<button class="btn sm dng" onclick="deleteUser(${u.id})">O'chirish</button>` : ""}
+            </td>
+          </tr>`,
+            )
+            .join("")}
+        </tbody>
+      </table>
+    </div>
+  </div>`;
+      }
+
+      function openUserModal(uid = null) {
+        const u = uid ? users.find((x) => x.id === uid) : null;
+        const m = document.createElement("div");
+        m.className = "mask";
+        m.innerHTML = `<div class="dlg">
+    <h3>${u ? "Foydalanuvchini tahrirlash" : "Yangi foydalanuvchi qo'shish"}</h3>
+    <div class="fg"><label>Ism-familiya *</label><input type="text" id="u_name" value="${esc(u ? u.full_name : "")}"></div>
+    ${u ? "" : `<div class="fg"><label>Login *</label><input type="text" id="u_login"></div>`}
+    <div class="fg">
+      <label>Rol *</label>
+      <select id="u_role">
+        <option value="admin" ${u && u.role === "admin" ? "selected" : ""}>Admin (to'liq huquq)</option>
+        <option value="moderator" ${u && u.role === "moderator" ? "selected" : ""}>Moderator (tahrirlash + xatolik)</option>
+        <option value="promotr" ${!u || u.role === "promotr" ? "selected" : ""}>Promotr (ko'rish + xatolik ijrosi)</option>
+      </select>
+    </div>
+    <div class="fg"><label>${u ? "Yangi parol (o'zgartirmaslik uchun bo'sh qoldiring)" : "Parol (kamida 4 belgi) *"}</label><input type="password" id="u_pw"></div>
+    <div class="row">
+      <button class="btn" id="u_cancel">Bekor qilish</button>
+      <button class="btn pri" id="u_save">Saqlash</button>
+    </div>
+  </div>`;
+        document.body.appendChild(m);
+        m.querySelector("#u_cancel").onclick = () => m.remove();
+        m.querySelector("#u_save").onclick = async () => {
+          try {
+            if (u) {
+              await api("/api/users/" + u.id, {
+                method: "PUT",
+                body: JSON.stringify({
+                  full_name: m.querySelector("#u_name").value,
+                  role: m.querySelector("#u_role").value,
+                  password: m.querySelector("#u_pw").value,
+                }),
+              });
+            } else {
+              await api("/api/users", {
+                method: "POST",
+                body: JSON.stringify({
+                  full_name: m.querySelector("#u_name").value,
+                  username: m.querySelector("#u_login").value,
+                  role: m.querySelector("#u_role").value,
+                  password: m.querySelector("#u_pw").value,
+                }),
+              });
+            }
+            m.remove();
+            toast("Saqlandi");
+            renderUsersView();
+          } catch (e) {
+            toast(e.message);
+          }
+        };
+      }
+
+      async function deleteUser(uid) {
+        if (!confirm("Foydalanuvchi o'chirilsinmi?")) return;
+        try {
+          await api("/api/users/" + uid, { method: "DELETE" });
+          toast("O'chirildi");
+          renderUsersView();
+        } catch (e) {
+          toast(e.message);
+        }
+      }
+
+      /* ---------- PAROLNI O'ZGARTIRISH ---------- */
+      function changePwModal() {
+        const m = document.createElement("div");
+        m.className = "mask";
+        m.innerHTML = `<div class="dlg">
+    <h3>Parolni o'zgartirish</h3>
+    <div class="fg"><label>Hozirgi parol</label><input type="password" id="cp_old"></div>
+    <div class="fg"><label>Yangi parol</label><input type="password" id="cp_new"></div>
+    <div class="row">
+      <button class="btn" id="cp_c">Bekor qilish</button>
+      <button class="btn pri" id="cp_s">Saqlash</button>
+    </div>
+  </div>`;
+        document.body.appendChild(m);
+        m.querySelector("#cp_c").onclick = () => m.remove();
+        m.querySelector("#cp_s").onclick = async () => {
+          try {
+            await api("/api/change-password", {
+              method: "POST",
+              body: JSON.stringify({
+                old_password: m.querySelector("#cp_old").value,
+                new_password: m.querySelector("#cp_new").value,
+              }),
+            });
+            m.remove();
+            toast("Parol muvaffaqiyatli o'zgartirildi");
+          } catch (e) {
+            toast(e.message);
+          }
+        };
+      }
+
+      init();
+    </script>
+  </body>
+</html>
