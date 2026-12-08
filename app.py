@@ -24,7 +24,7 @@ MAX_VIDEO_SIZE = 50 * 1024 * 1024
 MAX_IMAGE_SIZE = 15 * 1024 * 1024
 app.config["MAX_CONTENT_LENGTH"] = 55 * 1024 * 1024
 
-ALLOWED_IMAGES = {"png", "jpg", "jpeg", "webp", "gif"}
+ALLOWED_IMAGES = {"png", "jpg", "jpeg", "jfif", "webp", "gif", "heic", "heif", "bmp", "tif", "tiff", "avif"}
 ALLOWED_VIDEOS = {"mp4", "webm", "mov", "mkv", "avi"}
 
 

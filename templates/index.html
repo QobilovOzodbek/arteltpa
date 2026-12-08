@@ -1041,8 +1041,7 @@
         </div>
         <h1>Artel Electronics Manufacturing</h1>
         <p>
-          Sifat nazorati (OTK) bo'limi &middot; detallarni tekshirish, video
-          yo'riqnoma va xatoliklarni nazorat qilish tizimi
+           Texnologik bo'lim.
         </p>
         <div class="tags">
           <span>SAP kodi bo'yicha qidiruv</span>
@@ -1488,7 +1487,11 @@
       function uploadMedia(kind, cb) {
         const f = document.createElement("input");
         f.type = "file";
-        f.accept = kind === "image" ? "image/*" : "video/*";
+        f.accept =
+          kind === "image"
+            ? "image/*,.jfif,.heic,.heif,.webp,.bmp,.tif,.tiff,.avif"
+            : "video/*";
+
         f.onchange = async () => {
           const file = f.files[0];
           if (!file) return;
